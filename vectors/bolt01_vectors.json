@@ -1,0 +1,493 @@
+{
+ "source": "https://github.com/lightning/bolts/tree/191462825ae341f0a27098765c075f01ca9bc6c2",
+ "commit": "191462825ae341f0a27098765c075f01ca9bc6c2",
+ "bigsize_decode": [
+  {
+   "name": "zero",
+   "value": 0,
+   "bytes": "00"
+  },
+  {
+   "name": "one byte high",
+   "value": 252,
+   "bytes": "fc"
+  },
+  {
+   "name": "two byte low",
+   "value": 253,
+   "bytes": "fd00fd"
+  },
+  {
+   "name": "two byte high",
+   "value": 65535,
+   "bytes": "fdffff"
+  },
+  {
+   "name": "four byte low",
+   "value": 65536,
+   "bytes": "fe00010000"
+  },
+  {
+   "name": "four byte high",
+   "value": 4294967295,
+   "bytes": "feffffffff"
+  },
+  {
+   "name": "eight byte low",
+   "value": 4294967296,
+   "bytes": "ff0000000100000000"
+  },
+  {
+   "name": "eight byte high",
+   "value": 18446744073709551615,
+   "bytes": "ffffffffffffffffff"
+  },
+  {
+   "name": "two byte not canonical",
+   "value": 0,
+   "bytes": "fd00fc",
+   "exp_error": "decoded bigsize is not canonical"
+  },
+  {
+   "name": "four byte not canonical",
+   "value": 0,
+   "bytes": "fe0000ffff",
+   "exp_error": "decoded bigsize is not canonical"
+  },
+  {
+   "name": "eight byte not canonical",
+   "value": 0,
+   "bytes": "ff00000000ffffffff",
+   "exp_error": "decoded bigsize is not canonical"
+  },
+  {
+   "name": "two byte short read",
+   "value": 0,
+   "bytes": "fd00",
+   "exp_error": "unexpected EOF"
+  },
+  {
+   "name": "four byte short read",
+   "value": 0,
+   "bytes": "feffff",
+   "exp_error": "unexpected EOF"
+  },
+  {
+   "name": "eight byte short read",
+   "value": 0,
+   "bytes": "ffffffffff",
+   "exp_error": "unexpected EOF"
+  },
+  {
+   "name": "one byte no read",
+   "value": 0,
+   "bytes": "",
+   "exp_error": "EOF"
+  },
+  {
+   "name": "two byte no read",
+   "value": 0,
+   "bytes": "fd",
+   "exp_error": "unexpected EOF"
+  },
+  {
+   "name": "four byte no read",
+   "value": 0,
+   "bytes": "fe",
+   "exp_error": "unexpected EOF"
+  },
+  {
+   "name": "eight byte no read",
+   "value": 0,
+   "bytes": "ff",
+   "exp_error": "unexpected EOF"
+  }
+ ],
+ "bigsize_encode": [
+  {
+   "name": "zero",
+   "value": 0,
+   "bytes": "00"
+  },
+  {
+   "name": "one byte high",
+   "value": 252,
+   "bytes": "fc"
+  },
+  {
+   "name": "two byte low",
+   "value": 253,
+   "bytes": "fd00fd"
+  },
+  {
+   "name": "two byte high",
+   "value": 65535,
+   "bytes": "fdffff"
+  },
+  {
+   "name": "four byte low",
+   "value": 65536,
+   "bytes": "fe00010000"
+  },
+  {
+   "name": "four byte high",
+   "value": 4294967295,
+   "bytes": "feffffffff"
+  },
+  {
+   "name": "eight byte low",
+   "value": 4294967296,
+   "bytes": "ff0000000100000000"
+  },
+  {
+   "name": "eight byte high",
+   "value": 18446744073709551615,
+   "bytes": "ffffffffffffffffff"
+  }
+ ],
+ "tlv_fail_any_namespace": [
+  {
+   "stream": "fd",
+   "note": "type truncated"
+  },
+  {
+   "stream": "fd01",
+   "note": "type truncated"
+  },
+  {
+   "stream": "fd000100",
+   "note": "not minimally encoded type"
+  },
+  {
+   "stream": "fd0101",
+   "note": "missing length"
+  },
+  {
+   "stream": "0ffd",
+   "note": "(length truncated)"
+  },
+  {
+   "stream": "0ffd26",
+   "note": "(length truncated)"
+  },
+  {
+   "stream": "0ffd2602",
+   "note": "missing value"
+  },
+  {
+   "stream": "0ffd000100",
+   "note": "not minimally encoded length"
+  },
+  {
+   "stream": "0ffd0201000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "note": "value truncated"
+  }
+ ],
+ "tlv_fail_either_namespace": [
+  {
+   "stream": "1200",
+   "note": "unknown even type."
+  },
+  {
+   "stream": "fd010200",
+   "note": "unknown even type."
+  },
+  {
+   "stream": "fe0100000200",
+   "note": "unknown even type."
+  },
+  {
+   "stream": "ff010000000000000200",
+   "note": "unknown even type."
+  }
+ ],
+ "tlv_fail_n1": [
+  {
+   "stream": "0109ffffffffffffffffff",
+   "note": "greater than encoding length for `n1`s `tlv1`."
+  },
+  {
+   "stream": "010100",
+   "note": "encoding for `n1`s `tlv1`s `amount_msat` is not minimal"
+  },
+  {
+   "stream": "01020001",
+   "note": "encoding for `n1`s `tlv1`s `amount_msat` is not minimal"
+  },
+  {
+   "stream": "0103000100",
+   "note": "encoding for `n1`s `tlv1`s `amount_msat` is not minimal"
+  },
+  {
+   "stream": "010400010000",
+   "note": "encoding for `n1`s `tlv1`s `amount_msat` is not minimal"
+  },
+  {
+   "stream": "01050001000000",
+   "note": "encoding for `n1`s `tlv1`s `amount_msat` is not minimal"
+  },
+  {
+   "stream": "0106000100000000",
+   "note": "encoding for `n1`s `tlv1`s `amount_msat` is not minimal"
+  },
+  {
+   "stream": "010700010000000000",
+   "note": "encoding for `n1`s `tlv1`s `amount_msat` is not minimal"
+  },
+  {
+   "stream": "01080001000000000000",
+   "note": "encoding for `n1`s `tlv1`s `amount_msat` is not minimal"
+  },
+  {
+   "stream": "020701010101010101",
+   "note": "less than encoding length for `n1`s `tlv2`."
+  },
+  {
+   "stream": "0209010101010101010101",
+   "note": "greater than encoding length for `n1`s `tlv2`."
+  },
+  {
+   "stream": "0321023da092f6980e58d2c037173180e9a465476026ee50f96695963e8efe436f54eb",
+   "note": "less than encoding length for `n1`s `tlv3`."
+  },
+  {
+   "stream": "0329023da092f6980e58d2c037173180e9a465476026ee50f96695963e8efe436f54eb0000000000000001",
+   "note": "less than encoding length for `n1`s `tlv3`."
+  },
+  {
+   "stream": "0330023da092f6980e58d2c037173180e9a465476026ee50f96695963e8efe436f54eb000000000000000100000000000001",
+   "note": "less than encoding length for `n1`s `tlv3`."
+  },
+  {
+   "stream": "0331043da092f6980e58d2c037173180e9a465476026ee50f96695963e8efe436f54eb00000000000000010000000000000002",
+   "note": "`n1`s `node_id` is not a valid point."
+  },
+  {
+   "stream": "0332023da092f6980e58d2c037173180e9a465476026ee50f96695963e8efe436f54eb0000000000000001000000000000000001",
+   "note": "greater than encoding length for `n1`s `tlv3`."
+  },
+  {
+   "stream": "fd00fe00",
+   "note": "less than encoding length for `n1`s `tlv4`."
+  },
+  {
+   "stream": "fd00fe0101",
+   "note": "less than encoding length for `n1`s `tlv4`."
+  },
+  {
+   "stream": "fd00fe03010101",
+   "note": "greater than encoding length for `n1`s `tlv4`."
+  },
+  {
+   "stream": "0000",
+   "note": "unknown even field for `n1`s namespace."
+  }
+ ],
+ "tlv_ok_ignored": [
+  {
+   "stream": "",
+   "note": "empty message"
+  },
+  {
+   "stream": "2100",
+   "note": "Unknown odd type."
+  },
+  {
+   "stream": "fd020100",
+   "note": "Unknown odd type."
+  },
+  {
+   "stream": "fd00fd00",
+   "note": "Unknown odd type."
+  },
+  {
+   "stream": "fd00ff00",
+   "note": "Unknown odd type."
+  },
+  {
+   "stream": "fe0200000100",
+   "note": "Unknown odd type."
+  },
+  {
+   "stream": "ff020000000000000100",
+   "note": "Unknown odd type."
+  }
+ ],
+ "tlv_ok_n1": [
+  {
+   "stream": "0100",
+   "note": "`tlv1` `amount_msat`=0"
+  },
+  {
+   "stream": "010101",
+   "note": "`tlv1` `amount_msat`=1"
+  },
+  {
+   "stream": "01020100",
+   "note": "`tlv1` `amount_msat`=256"
+  },
+  {
+   "stream": "0103010000",
+   "note": "`tlv1` `amount_msat`=65536"
+  },
+  {
+   "stream": "010401000000",
+   "note": "`tlv1` `amount_msat`=16777216"
+  },
+  {
+   "stream": "01050100000000",
+   "note": "`tlv1` `amount_msat`=4294967296"
+  },
+  {
+   "stream": "0106010000000000",
+   "note": "`tlv1` `amount_msat`=1099511627776"
+  },
+  {
+   "stream": "010701000000000000",
+   "note": "`tlv1` `amount_msat`=281474976710656"
+  },
+  {
+   "stream": "01080100000000000000",
+   "note": "`tlv1` `amount_msat`=72057594037927936"
+  },
+  {
+   "stream": "02080000000000000226",
+   "note": "`tlv2` `scid`=0x0x550"
+  },
+  {
+   "stream": "0331023da092f6980e58d2c037173180e9a465476026ee50f96695963e8efe436f54eb00000000000000010000000000000002",
+   "note": "`tlv3` `node_id`=023da092f6980e58d2c037173180e9a465476026ee50f96695963e8efe436f54eb `amount_msat_1`=1 `amount_msat_2`=2"
+  },
+  {
+   "stream": "fd00fe020226",
+   "note": "`tlv4` `cltv_delta`=550"
+  }
+ ],
+ "tlv_stream_fail_n1": [
+  {
+   "stream": "0208000000000000022601012a",
+   "note": "valid TLV records but invalid ordering"
+  },
+  {
+   "stream": "0208000000000000023102080000000000000451",
+   "note": "duplicate TLV type"
+  },
+  {
+   "stream": "1f000f012a",
+   "note": "valid (ignored) TLV records but invalid ordering"
+  },
+  {
+   "stream": "1f001f012a",
+   "note": "duplicate TLV type (ignored)"
+  }
+ ],
+ "tlv_stream_fail_n2": [
+  {
+   "stream": "ffffffffffffffffff000000",
+   "note": "valid TLV records but invalid ordering"
+  }
+ ],
+ "init_extension_valid": [
+  "001000000000",
+  "001000000000c9012acb0104"
+ ],
+ "init_extension_invalid": [
+  "00100000000001",
+  "001000000000ca012a",
+  "001000000000c90101c90102"
+ ],
+ "signed_integers": [
+  {
+   "value": 0,
+   "bytes": "00"
+  },
+  {
+   "value": 42,
+   "bytes": "2a"
+  },
+  {
+   "value": -42,
+   "bytes": "d6"
+  },
+  {
+   "value": 127,
+   "bytes": "7f"
+  },
+  {
+   "value": -128,
+   "bytes": "80"
+  },
+  {
+   "value": 128,
+   "bytes": "0080"
+  },
+  {
+   "value": -129,
+   "bytes": "ff7f"
+  },
+  {
+   "value": 15000,
+   "bytes": "3a98"
+  },
+  {
+   "value": -15000,
+   "bytes": "c568"
+  },
+  {
+   "value": 32767,
+   "bytes": "7fff"
+  },
+  {
+   "value": -32768,
+   "bytes": "8000"
+  },
+  {
+   "value": 32768,
+   "bytes": "00008000"
+  },
+  {
+   "value": -32769,
+   "bytes": "ffff7fff"
+  },
+  {
+   "value": 21000000,
+   "bytes": "01406f40"
+  },
+  {
+   "value": -21000000,
+   "bytes": "febf90c0"
+  },
+  {
+   "value": 2147483647,
+   "bytes": "7fffffff"
+  },
+  {
+   "value": -2147483648,
+   "bytes": "80000000"
+  },
+  {
+   "value": 2147483648,
+   "bytes": "0000000080000000"
+  },
+  {
+   "value": -2147483649,
+   "bytes": "ffffffff7fffffff"
+  },
+  {
+   "value": 500000000000,
+   "bytes": "000000746a528800"
+  },
+  {
+   "value": -500000000000,
+   "bytes": "ffffff8b95ad7800"
+  },
+  {
+   "value": 9223372036854775807,
+   "bytes": "7fffffffffffffff"
+  },
+  {
+   "value": -9223372036854775808,
+   "bytes": "8000000000000000"
+  }
+ ]
+}
